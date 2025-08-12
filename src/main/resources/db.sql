@@ -51,6 +51,20 @@ CREATE TABLE articles (
 
 
 select * from  articles;
-select * from user where username = 'milad';
 
+
+-- phase-4 : added forget password 
+
+
+CREATE TABLE IF NOT EXISTS password_reset_token (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    token VARCHAR(255) NOT NULL,
+    user_id BIGINT NOT NULL,
+    expiry_date DATETIME NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+
+drop table password_reset_token;
+select * from user where username = 'milad';
+select * from password_reset_token;
 select * from user 

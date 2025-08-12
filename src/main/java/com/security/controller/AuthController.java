@@ -4,6 +4,8 @@ package com.security.controller;
 import com.security.dto.AuthRequest;
 import com.security.dto.AuthResponse;
 import com.security.dto.RegisterRequest;
+import com.security.dto.forgotPassword.ForgotPasswordRequest;
+import com.security.dto.forgotPassword.ResetPasswordRequest;
 import com.security.service.AuthService;
 import com.security.utils.ValidationUtils;
 import jakarta.validation.Valid;
@@ -58,6 +60,20 @@ if (!ValidationUtils.isValidPassword(request.password())){
     throw new IllegalArgumentException("Password does not meet criteria");
 }
         return authService.login(request);
+    }
+
+
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<String> forgotPassword(@RequestBody ForgotPasswordRequest request) {
+        String token = authService.requestPasswordReset(request.getUsername(), request.getEmail());
+        return ResponseEntity.ok("Token generated: " + token + " - enter it to change password.");
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<String> resetPassword(@RequestBody ResetPasswordRequest request) {
+        authService.resetPassword(request.getToken(), request.getNewPassword());
+        return ResponseEntity.ok("Password changed successfully.");
     }
 
 
